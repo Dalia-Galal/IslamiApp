@@ -6,6 +6,7 @@ import 'package:islami_app/widgets/onboarding_custom_widget.dart';
 import 'package:onboarding/onboarding.dart';
 
 class OnBoarding extends StatelessWidget {
+  static const String routeName = "/On_Boarding";
   const OnBoarding({super.key});
 
   @override
@@ -61,7 +62,7 @@ class OnBoarding extends StatelessWidget {
             setIndex,
             slideDirection,
           ) {
-            return Image.asset('assets/images/img_1.png');
+            return Image.asset('assets/images/header_image.png');
           },
       buildFooter:
           (

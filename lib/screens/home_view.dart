@@ -2,46 +2,120 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:islami_app/core/constants/image_path.dart';
 import 'package:islami_app/core/constants/app_colors.dart';
+import 'package:islami_app/core/gen/assets.gen.dart';
+import 'package:islami_app/quran/quran_view.dart';
+import 'package:islami_app/hadith/hadith_view.dart';
+import 'package:islami_app/sebha/sebha_view.dart';
+import 'package:islami_app/radio/radio_view.dart';
+import 'package:islami_app/time/time_view.dart';
 
-class HomeView extends StatelessWidget {
-  const HomeView({super.key});
+class HomeView extends StatefulWidget {
+  static const String routeName = "/Home";
+  HomeView({super.key});
 
+  @override
+  State<HomeView> createState() => _HomeViewState();
+}
+
+class _HomeViewState extends State<HomeView> {
+  int selectedBottomBarIndex = 0;
+  List<Widget> screens = [
+    QuranView(),
+    HadithView(),
+    SebhaView(),
+    RadioView(),
+    TimeView(),
+  ];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.black,
-      body: Container(
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage(ImagePath.backGroundQuran),
-            fit: BoxFit.cover,
-          ),
-        ),
-      ),
+      body: Container(child: screens[selectedBottomBarIndex]),
       bottomNavigationBar: BottomNavigationBar(
-        type: BottomNavigationBarType.fixed,
-        backgroundColor: AppColors.primaryColor,
-        // selectedItemColor: Colors.white,
-        // unselectedItemColor: Colors.black,
+        currentIndex: selectedBottomBarIndex,
+        onTap: (index) {
+          selectedBottomBarIndex = index;
+          setState(() {});
+        },
         items: [
           BottomNavigationBarItem(
-            icon: SvgPicture.asset('assets/icons/quran_inactive_icon.svg'),
+            icon: Assets.icons.quranInactiveIcon.svg(width: 25, height: 25),
+            activeIcon: Container(
+              padding: EdgeInsetsGeometry.symmetric(
+                horizontal: 20,
+                vertical: 6,
+              ),
+              decoration: BoxDecoration(
+                color: Colors.black26,
+                borderRadius: BorderRadius.circular(40),
+              ),
+
+              child: Assets.icons.quranActiveIcon.svg(width: 25, height: 25),
+            ),
             label: 'Quran',
           ),
           BottomNavigationBarItem(
-            icon: SvgPicture.asset('assets/icons/hadith_inactive_icon.svg'),
+            icon: Assets.icons.hadithInactiveIcon.svg(width: 25, height: 25),
+            activeIcon: Container(
+              padding: EdgeInsetsGeometry.symmetric(
+                horizontal: 20,
+                vertical: 6,
+              ),
+              decoration: BoxDecoration(
+                color: Colors.black26,
+                borderRadius: BorderRadius.circular(40),
+              ),
+
+              child: Assets.icons.hadithActiveIcon.svg(width: 25, height: 25),
+            ),
             label: 'Hadith',
           ),
           BottomNavigationBarItem(
-            icon: SvgPicture.asset('assets/icons/sebha_inactive_icon.svg'),
+            icon: Assets.icons.sebhaInactiveIcon.svg(width: 25, height: 25),
+            activeIcon: Container(
+              padding: EdgeInsetsGeometry.symmetric(
+                horizontal: 20,
+                vertical: 6,
+              ),
+              decoration: BoxDecoration(
+                color: Colors.black26,
+                borderRadius: BorderRadius.circular(40),
+              ),
+
+              child: Assets.icons.sebhaActiveIcon.svg(width: 25, height: 25),
+            ),
             label: 'Sebha',
           ),
           BottomNavigationBarItem(
-            icon: SvgPicture.asset('assets/icons/radio_inactive_icon.svg'),
+            icon: Assets.icons.radioInactiveIcon.svg(width: 25, height: 25),
+            activeIcon: Container(
+              padding: EdgeInsetsGeometry.symmetric(
+                horizontal: 20,
+                vertical: 6,
+              ),
+              decoration: BoxDecoration(
+                color: Colors.black26,
+                borderRadius: BorderRadius.circular(40),
+              ),
+
+              child: Assets.icons.radioActiveIcon.svg(width: 25, height: 25),
+            ),
             label: 'Radio',
           ),
           BottomNavigationBarItem(
-            icon: SvgPicture.asset('assets/icons/time_inactive_icon.svg'),
+            icon: Assets.icons.timeInactiveIcon.svg(width: 25, height: 25),
+            activeIcon: Container(
+              padding: EdgeInsetsGeometry.symmetric(
+                horizontal: 20,
+                vertical: 6,
+              ),
+              decoration: BoxDecoration(
+                color: Colors.black26,
+                borderRadius: BorderRadius.circular(40),
+              ),
+
+              child: Assets.icons.timeActiveIcon.svg(width: 25, height: 25),
+            ),
             label: 'Time',
           ),
         ],
