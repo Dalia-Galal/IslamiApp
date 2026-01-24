@@ -27,7 +27,7 @@ abstract class ThemeManager {
     ),
     textTheme: TextTheme(
       headlineSmall: TextStyle(color: AppColors.primaryColor,fontSize: 24,fontFamily: 'Janna'),
-      titleLarge: TextStyle(fontSize: 20,color: AppColors.textColor,fontWeight: FontWeight.bold,
+      titleLarge: TextStyle(fontSize: 20,color: AppColors.textColor,fontWeight: FontWeight.w700,
       fontFamily: 'Janna'),
       headlineMedium: TextStyle(fontSize: 36,color: AppColors.textColor,fontWeight: FontWeight.w700),
       titleMedium: TextStyle(fontSize: 16, color: AppColors.textColor,fontWeight: FontWeight.bold,
