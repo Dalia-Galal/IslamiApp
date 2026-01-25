@@ -1,7 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:islami_app/core/constants/image_path.dart';
-import 'package:islami_app/core/constants/app_colors.dart';
 import 'package:islami_app/core/gen/assets.gen.dart';
 import 'package:islami_app/quran/quran_view.dart';
 import 'package:islami_app/hadith/hadith_view.dart';
